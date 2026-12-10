@@ -112,10 +112,6 @@ final class AeatClient implements AeatClientContract
                 throw ValidationException::invalidXml('Registry XML content is missing.');
             }
 
-            if ($this->client === null) {
-                throw AeatConnectionException::cannotConnect($this->endpoint);
-            }
-
             // Inject the document literally: the registry XML is already a
             // complete RegFactuSistemaFacturacion element. The XML declaration
             // must be stripped — embedded inside the SOAP Body it would make
