@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-11
+
 ### Added
 
 - **Package-wide activation switch `verifactu.enabled`, off by default** (AID-1907). Activating Verifactu is the consumer's responsibility: set `VERIFACTU_ENABLED=true`. The value is parsed strictly (`true`/`false`, `1`/`0`, `on`/`off`, `yes`/`no`); anything else, an empty value included, throws `ConfigurationException` instead of being read as off or on. A configuration file published before 1.7 reads the missing key as off.
@@ -1188,7 +1190,8 @@ This release introduces **critical fiscal compliance features** required for pro
 - **PHPStan: Level 8 ✅ (12 legitimate framework false positives baselined)**
 - **Code Style: PSR-12 ✅**
 
-[Unreleased]: https://github.com/aichadigital/lara-verifactu/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/aichadigital/lara-verifactu/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/aichadigital/lara-verifactu/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/aichadigital/lara-verifactu/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/aichadigital/lara-verifactu/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/aichadigital/lara-verifactu/compare/v1.4.1...v1.5.0
