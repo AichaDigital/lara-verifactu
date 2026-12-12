@@ -99,6 +99,12 @@ final class QrGenerator implements QrGeneratorContract
 
     /**
      * Generate PNG QR code (base64 data URI)
+     *
+     * ImageMagick formats its drawing coordinates with the C library's
+     * LC_NUMERIC. Under a decimal-comma locale (es_ES, de_DE...) it emits
+     * invalid MVG and throws NonconformingDrawingPrimitiveDefinition (AID-2597),
+     * so the render runs under LC_NUMERIC=C and the caller's value is always
+     * restored, even when the render throws.
      */
     private function generatePngQr(string $url): string
     {
@@ -107,7 +113,18 @@ final class QrGenerator implements QrGeneratorContract
             new ImagickImageBackEnd
         );
 
-        return 'data:image/png;base64,' . base64_encode($this->writeQr($renderer, $url));
+        $previousNumericLocale = setlocale(LC_NUMERIC, '0');
+        setlocale(LC_NUMERIC, 'C');
+
+        try {
+            $png = $this->writeQr($renderer, $url);
+        } finally {
+            if ($previousNumericLocale !== false) {
+                setlocale(LC_NUMERIC, $previousNumericLocale);
+            }
+        }
+
+        return 'data:image/png;base64,' . base64_encode($png);
     }
 
     /**

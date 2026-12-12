@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **The PNG QR no longer fails when the process runs under a decimal-comma locale** (AID-2597). ImageMagick formats its drawing coordinates with the C library's `LC_NUMERIC`; under `es_ES.UTF-8`, `de_DE.UTF-8` or any locale with a decimal comma it built invalid MVG and threw `ImagickException: NonconformingDrawingPrimitiveDefinition`, so `createRegistry` failed and the whole registration rolled back (a worker, cron or CLI started from a Spanish shell could not register invoices). The PNG render now runs under `LC_NUMERIC=C` and the caller's value is restored afterwards, also when the render throws. The PNG bytes are identical to those produced under `C`; the SVG path and the public API are unchanged. Consumers no longer need to start PHP with `LC_ALL=C`.
+
 ## [1.7.0] - 2026-12-11
 
 ### Added
